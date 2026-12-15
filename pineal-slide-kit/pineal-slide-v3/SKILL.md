@@ -72,6 +72,8 @@ python3 scripts/new_slide.py \
 
 ### ③ 目視QAする
 
+設計書と統合版のタイトルを照合する。隣に `tool-pineal-slide-v2` と実行環境があれば、`visual_qa.py` が見出しの確認候補を出す。タイトルを図形に書いたページや未抽出のページは描画画像で補う。
+
 ```bash
 python3 scripts/visual_qa.py --file "パワポ/S03_.../S03_....pptx"
 ```

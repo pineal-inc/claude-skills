@@ -12,6 +12,8 @@ HTML 版を内容の正本にしたまま、編集可能な PPTX を作る手順
 - 環境
   - `python-pptx`、`Pillow`、`rsvg-convert`、Microsoft PowerPoint
   - pineal-slide-v3 リポジトリ（キット直下の `pineal-slide-v3/`。tool-pineal-slide-v2 と同じ階層にあれば自動で見つかる）
+    - claude.ai のクラウドでは、プロジェクトに pineal-slide-v3 リポジトリも追加し、その場所を `PINEAL_SLIDE_V3` に入れる
+    - クラウドには Microsoft PowerPoint が無く、手順5の描画確認は止まる。描画確認は Microsoft PowerPoint のある Mac で行う
   - `pdftoppm`・`pdffonts`（poppler）。`visual_qa.py` が使う
 - 読むもの
   - v3 `SKILL.md`: フォルダ構成、中面A の標準、改修ログの書き方

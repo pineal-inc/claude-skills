@@ -15,10 +15,25 @@
      body の deck-starter を頭に付けておけば、他の資料や
      ギャラリーへ styles が漏れない。 */
   .deck-starter .footnote { padding-top: 6px; }
+  .deck-starter .tbl code, .deck-starter .step-body code, .deck-starter .sample { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .deck-starter .tbl code { font-size: 12px; white-space: nowrap; }
+  .deck-starter .sample { margin: 0; padding: 16px 18px; background: var(--paper-soft); border: 1px solid var(--line);
+    border-radius: 6px; font-size: 12px; line-height: 1.75; white-space: pre; color: var(--ink); }
+  .deck-starter .sample b { font-weight: 700; color: var(--red); }
+  .deck-starter .order { display: grid; grid-template-columns: 250px 1fr; gap: 12px 20px; align-items: center; }
+  .deck-starter .order-name { font-size: var(--fs-body); font-weight: 700; }
 </style>
 </head>
 <body class="deck-starter">
 <div class="deck">
+
+  <!-- 教科書型の構成（表紙、目次、章の扉、矢羽つきの本文、締め）。
+       章の並びとページ番号は core/pineal-outline.js が属性から組み立てるので、手で書き写さない。
+         data-chapter="章名"  章の扉に書く
+         data-nav="短い名前"   本文ページに書く。矢羽と目次に出る
+         data-outline         表紙の矢羽と目次の組み立て先
+         data-pageno          フッターのページ番号
+       本文が7ページ以下の資料は章の扉と data-chapter を外す。3ページ以下は目次と data-nav も外す。 -->
 
   <!-- ============ 表紙 ============ -->
   <section class="slide cover">
@@ -28,6 +43,8 @@
       <h1 class="cover-title">ここに提案書のタイトルを<br>2行までで書く</h1>
       <div class="cover-to">〇〇株式会社 御中</div>
       <div class="cover-date">2026年9月12日</div>
+      <!-- 章の矢羽。中身は data-chapter から入る -->
+      <nav class="cnav md" data-outline></nav>
     </div>
     <div class="cover-sign">
       <img src="assets/brand/pineal-logo.svg" alt="pineal">
@@ -35,40 +52,32 @@
     </div>
   </section>
 
-  <!-- ============ 目次 ============ -->
-  <section class="slide agenda">
+  <!-- ============ 目次 ============
+       章の行と、本文ページの縮小画像は data-chapter と data-nav から入る。
+       縮小画像は npm run check が assets/thumbs/ に作る。 -->
+  <section class="slide agenda toc">
     <div class="agenda-panel">
-      <div class="en">Agenda</div>
+      <div class="en">Contents</div>
+      <div class="jp">目次</div>
     </div>
     <!-- 目次のワードマークは白地の右下に黒で置く（v3 目次レイアウトの位置） -->
     <img class="logo" src="assets/brand/pineal-logo.svg" alt="pineal">
-    <div class="agenda-list">
-      <div class="agenda-item on"><span class="no">01</span><span class="nm">現状の整理</span><span class="desc">どこで詰まっているか</span></div>
-      <div class="agenda-item"><span class="no">02</span><span class="nm">ご提案の骨子</span><span class="desc">何を変えるか</span></div>
-      <div class="agenda-item"><span class="no">03</span><span class="nm">進め方</span><span class="desc">体制とスケジュール</span></div>
-      <div class="agenda-item"><span class="no">04</span><span class="nm">お見積り</span><span class="desc">費用と前提</span></div>
-    </div>
+    <div class="toc-rows" data-outline></div>
   </section>
 
-  <!-- ============ 章扉 ============ -->
-  <section class="slide section">
-    <div class="sec-inner">
-      <div class="sec-en">SECTION 01</div>
-      <h2 class="sec-title">現状の整理</h2>
-      <p class="sec-lead">現場で何が起きているかを、観測できた事実だけで並べる。</p>
-    </div>
-    <div class="sec-no">01</div>
-  </section>
+  <!-- ============ 章の扉 ============
+       中身は書かない。章名、矢羽、この章の本文ページの縮小画像が入る。 -->
+  <section class="slide section chap" data-chapter="ページの型"></section>
 
   <!-- ============ 中面（主力の型）============
+       data-nav         → 見出しの上に矢羽が入る。kicker は書かない
        .slide-head.rule → タイトル＋灰罫＋左91pxの赤罫（v3の中面Aと同じ）
        .lead            → そのページで言い切る一文
        .body            → ここに部品を混ぜる
   -->
-  <section class="slide">
+  <section class="slide" data-nav="基本のページ">
     <span class="mark"></span>
     <header class="slide-head rule">
-      <div class="kicker">01 現状の整理 ／ AS-IS</div>
       <h2 class="title">ページのタイトルは主題を名指しする名詞句で書く</h2>
     </header>
     <p class="lead">結論はこのリードに書く。見出しに結論を詰め込まない。</p>
@@ -94,15 +103,14 @@
     </div>
     <footer class="slide-foot">
       <img src="assets/brand/pineal-logo.svg" alt="pineal">
-      <span class="foot-meta">資料名 ／ 04</span>
+      <span class="foot-meta">資料名 ／ <span data-pageno></span></span>
     </footer>
   </section>
 
   <!-- ============ 分割（中面B：左に文、右にパネル）============ -->
-  <section class="slide split">
+  <section class="slide split" data-nav="左に文、右に図">
     <div class="split-panel"></div>
     <header class="slide-head rule">
-      <div class="kicker">02 ご提案の骨子</div>
       <h2 class="title">左に文、右に図を置く型</h2>
     </header>
     <p class="lead">文章量が多いページは、右のパネルに図や写真を逃がす。</p>
@@ -116,7 +124,86 @@
     </div>
     <footer class="slide-foot">
       <img src="assets/brand/pineal-logo.svg" alt="pineal">
-      <span class="foot-meta">資料名 ／ 05</span>
+      <span class="foot-meta">資料名 ／ <span data-pageno></span></span>
+    </footer>
+  </section>
+
+  <!-- ============ 章の扉 ============ -->
+  <section class="slide section chap" data-chapter="構成の部品"></section>
+
+  <!-- ============ 矢羽、目次、章の扉の書き方 ============ -->
+  <section class="slide" data-nav="矢羽と目次">
+    <span class="mark"></span>
+    <header class="slide-head rule">
+      <h2 class="title">矢羽、目次、章の扉を出す属性</h2>
+    </header>
+    <p class="lead">章の並びとページ番号は属性から組み立てる。同じ名前を何ページにも書き写さない。</p>
+    <div class="body">
+      <div class="cols cols-64 top">
+        <table class="tbl">
+          <thead><tr><th>属性</th><th>書く場所</th><th>出るもの</th></tr></thead>
+          <tbody>
+            <tr><th><code>data-chapter="章名"</code></th><td>章の扉</td><td>章の扉の中身と、矢羽の章</td></tr>
+            <tr><th><code>data-nav="短い名前"</code></th><td>本文ページ</td><td>見出しの上の矢羽と、目次の1枚</td></tr>
+            <tr><th><code>data-outline</code></th><td>表紙の矢羽、目次の枠</td><td>章の並びと、章ごとのページ一覧</td></tr>
+            <tr><th><code>data-pageno</code></th><td>フッター</td><td>そのページの番号</td></tr>
+            <tr><th><code>data-pageref="id"</code></th><td>本文の中</td><td>その id を付けたページの番号</td></tr>
+          </tbody>
+        </table>
+<pre class="sample">&lt;section class="slide section chap"
+         <b>data-chapter="ページの型"</b>&gt;&lt;/section&gt;
+
+&lt;section class="slide" <b>data-nav="基本のページ"</b>&gt;
+  &lt;header class="slide-head rule"&gt;
+    &lt;h2 class="title"&gt;…&lt;/h2&gt;
+  &lt;/header&gt;
+  …
+  &lt;span class="foot-meta"&gt;資料名 ／
+    &lt;span <b>data-pageno</b>&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;/section&gt;</pre>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><div class="step-no">STEP 1</div><div class="step-title">属性を書く</div><div class="step-body">章の扉に <code>data-chapter</code>、本文ページに <code>data-nav</code> を書く。</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step"><div class="step-no">STEP 2</div><div class="step-title">検証を回す</div><div class="step-body"><code>npm run check</code> が本文ページの縮小画像を作る。</div></div>
+        <div class="flow-arrow"></div>
+        <div class="flow-step"><div class="step-no">STEP 3</div><div class="step-title">ブラウザで開く</div><div class="step-body">矢羽、目次、章の扉に、章の並びと縮小画像が入る。</div></div>
+      </div>
+      <p class="footnote">※ 目次と章の扉に出る縮小画像は、<code>npm run check</code> が <code>assets/thumbs/</code> に作る。ページを足したら検証を回す。</p>
+    </div>
+    <footer class="slide-foot">
+      <img src="assets/brand/pineal-logo.svg" alt="pineal">
+      <span class="foot-meta">資料名 ／ <span data-pageno></span></span>
+    </footer>
+  </section>
+
+  <!-- ============ ページ数に応じた構成 ============ -->
+  <section class="slide" data-nav="ページ数と構成">
+    <span class="mark"></span>
+    <header class="slide-head rule">
+      <h2 class="title">本文のページ数に応じた構成</h2>
+    </header>
+    <p class="lead">構成の部品は、本文のページ数で使い分ける。短い資料に章の扉を足さない。</p>
+    <div class="body">
+      <table class="tbl">
+        <thead><tr><th>本文のページ数</th><th>表紙の矢羽</th><th>目次</th><th>章の扉</th><th>本文ページの矢羽</th></tr></thead>
+        <tbody>
+          <tr><th>8ページ以上で、章が2つ以上</th><td>置く</td><td>章の行にページを並べる</td><td>章ごとに置く</td><td>章と、章の中のページ</td></tr>
+          <tr><th>4〜7ページ</th><td>置かない</td><td>ページを4列に並べる</td><td>置かない</td><td>ページの並び</td></tr>
+          <tr><th>3ページ以下</th><td>置かない</td><td>置かない</td><td>置かない</td><td>置かない</td></tr>
+        </tbody>
+      </table>
+      <!-- ページの並び。黒いチップが、構成のために足すページ -->
+      <div class="card order">
+        <div class="order-name">8ページ以上で、章が2つ以上</div><div class="chips"><span class="chip line">表紙</span><span class="chip solid">目次</span><span class="chip solid">章の扉</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip solid">章の扉</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">締め</span></div>
+        <div class="order-name">4〜7ページ</div><div class="chips"><span class="chip line">表紙</span><span class="chip solid">目次</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">締め</span></div>
+        <div class="order-name">3ページ以下</div><div class="chips"><span class="chip line">表紙</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">本文</span><span class="chip line">締め</span></div>
+      </div>
+      <p class="footnote">※ 下段はページの並び。黒いチップが、構成のために足すページ。1章4ページ、章5つまでは標準の大きさで組み、1章6ページ、章7つまでは詰めて枠に収める。</p>
+    </div>
+    <footer class="slide-foot">
+      <img src="assets/brand/pineal-logo.svg" alt="pineal">
+      <span class="foot-meta">資料名 ／ <span data-pageno></span></span>
     </footer>
   </section>
 
@@ -126,6 +213,8 @@
   </section>
 
 </div>
+<!-- 矢羽、目次、章の扉、ページ番号を組み立てる。ビューアより前に読む -->
+<script src="core/pineal-outline.js"></script>
 <script src="core/pineal-viewer.js"></script>
 </body>
 </html>

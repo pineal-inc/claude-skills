@@ -60,6 +60,8 @@
     <h1 class="cover-title">案件管理のナレッジを<br>残す仕組みのご提案</h1>
     <div class="cover-to">〇〇株式会社 御中</div>
     <div class="cover-date">2026年9月12日</div>
+    <!-- 章の矢羽。中身は data-chapter から入る -->
+    <nav class="cnav md" data-outline></nav>
   </div>
   <div class="cover-sign">
     <img src="../assets/brand/pineal-logo.svg" alt="pineal">
@@ -67,7 +69,17 @@
   </div>
 </section>
 
-<!-- B-02 目次 -->
+<!-- 目次。章の行と、本文ページの縮小画像は data-chapter と data-nav から入る -->
+<section class="slide agenda toc">
+  <div class="agenda-panel">
+    <div class="en">Contents</div>
+    <div class="jp">目次</div>
+  </div>
+  <img class="logo" src="../assets/brand/pineal-logo.svg" alt="pineal">
+  <div class="toc-rows" data-outline></div>
+</section>
+
+<!-- B-02 目次（項目を手で並べる型） -->
 <section class="slide agenda">
   <div class="agenda-panel">
     <div class="en">Agenda</div>
@@ -83,11 +95,13 @@
   </div>
 </section>
 
+<!-- 章の扉。中身は data-chapter と、この章の data-nav から入る -->
+<section class="slide section chap" data-chapter="既定の構成"></section>
+
 <!-- B-03 中面A（主力） -->
-<section class="slide">
+<section class="slide" data-nav="中面A">
   <span class="mark"></span>
   <header class="slide-head rule">
-    <div class="kicker">B-03 中面A</div>
     <h2 class="title">主力の型：タイトル＋リード＋本体</h2>
   </header>
   <p class="lead">図解ページの起点。<code>.body</code> の中身を差し替えるだけで大半のページが作れる。</p>
@@ -99,14 +113,13 @@
     </div>
     <p class="footnote rule">※ 構成例のためのダミー文。実案件では元資料の文言をそのまま使う。</p>
   </div>
-  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ 03</span></footer>
+  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ <span data-pageno></span></span></footer>
 </section>
 
 <!-- B-04 中面B（分割） -->
-<section class="slide split">
+<section class="slide split" data-nav="中面B">
   <div class="split-panel"></div>
   <header class="slide-head rule">
-    <div class="kicker">B-04 中面B</div>
     <h2 class="title">左に文、右に図</h2>
   </header>
   <p class="lead">説明が長いページは、右のパネルに図を逃がすと文が読める。</p>
@@ -121,10 +134,10 @@
       </div>
     </div>
   </div>
-  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ 04</span></footer>
+  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ <span data-pageno></span></span></footer>
 </section>
 
-<!-- B-05 章扉 -->
+<!-- B-05 章扉（題と説明を手で書く型） -->
 <section class="slide section">
   <div class="sec-inner">
     <div class="sec-en">SECTION 03</div>
@@ -134,11 +147,13 @@
   <div class="sec-no">03</div>
 </section>
 
+<!-- 章の扉。中身は data-chapter と、この章の data-nav から入る -->
+<section class="slide section chap" data-chapter="組み合わせ"></section>
+
 <!-- B-06 部品を混ぜたページ -->
-<section class="slide">
+<section class="slide" data-nav="部品の混在">
   <span class="mark"></span>
   <header class="slide-head rule">
-    <div class="kicker">B-06 組み合わせ</div>
     <h2 class="title">複数の部品を1ページに混ぜる</h2>
   </header>
   <p class="lead">比較・フロー・表・数値を1枚に載せても、余白と級数を守れば読める。</p>
@@ -177,11 +192,14 @@
     </div>
     <p class="footnote rule">※ 部品どうしの間隔は <code>.rows.gap-sm</code> で詰めている。密度を上げたら級数は下げない。</p>
   </div>
-  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ 06</span></footer>
+  <footer class="slide-foot"><img src="../assets/brand/pineal-logo.svg" alt="pineal"><span class="foot-meta">ページ構成例 ／ <span data-pageno></span></span></footer>
 </section>
 
+<!-- 章の扉。中身は data-chapter と、この章の data-nav から入る -->
+<section class="slide section chap" data-chapter="自由設計"></section>
+
 <!-- B-07 完全に自由に設計したページ -->
-<section class="slide free freepage">
+<section class="slide free freepage" data-nav="専用の図">
   <div class="fp-side">
     <div class="fp-vert">STRUCTURE</div>
     <img src="../assets/brand/pineal-logo-white.svg" alt="pineal" style="width:56px">
@@ -219,7 +237,7 @@
       <div class="fp-cell"><b>やらないこと</b><span>共通CSSの書き換え。他ページへ影響する変更。</span></div>
     </div>
   </div>
-  <div class="fp-foot">ページ構成例 ／ 07 ／ 自由設計</div>
+  <div class="fp-foot">ページ構成例 ／ <span data-pageno></span> ／ 自由設計</div>
 </section>
 
 <!-- B-08 締め -->
@@ -228,6 +246,7 @@
 </section>
 
 </div>
+<script src="../core/pineal-outline.js"></script>
 <script src="../core/pineal-viewer.js"></script>
 </body>
 </html>

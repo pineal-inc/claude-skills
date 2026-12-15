@@ -26,6 +26,7 @@
    ダイアログは人が許可する。
 """
 import argparse, glob, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
 
 SOFFICE = shutil.which("soffice") or "/Applications/LibreOffice.app/Contents/MacOS/soffice"
 PPT_APP = "/Applications/Microsoft PowerPoint.app"
@@ -82,6 +83,19 @@ def export_libreoffice(src, outdir):
     return pdf if os.path.exists(pdf) else None
 
 
+def review_titles(src):
+    """Optional local check. The PowerPoint renderer remains usable on its own."""
+    checker = Path(__file__).resolve().parent.parent.parent / 'tool-pineal-slide-v2/scripts/check-headings.mjs'
+    node = shutil.which('node')
+    if node and checker.is_file() and src.lower().endswith('.pptx'):
+        try:
+            subprocess.run([node, str(checker), src], check=True, timeout=30, stdout=sys.stderr)
+            return
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f'見出し検査を実行できませんでした {exc}', file=sys.stderr)
+    print('見出しは描画した画像で確認してください。', file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -96,6 +110,7 @@ def main():
     if not os.path.exists(src):
         sys.exit(f"見つからない: {src}")
 
+    review_titles(src)
     engine = a.engine
     if engine == "powerpoint" and not os.path.exists(PPT_APP):
         sys.exit("PowerPoint が無い。書体を確認しない前提なら --engine libreoffice を明示して再実行する")

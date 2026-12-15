@@ -1,9 +1,9 @@
-> 適用先: 旧HTML → PPTX方式の参照資料。通常の新規作成は [現HTMLキット](../../../../templates/html/README.md) を使う。現HTML方式の基準本文級数は15pxで、旧CSS・DOM契約・文字数上限は適用しない。色の強調や図の見せ方は内容に合わせて判断する。
+> 適用先: 旧HTML → PPTX方式の参照資料。通常の新規作成は [現HTMLキット](../../../../../templates/html/README.md) を使う。現HTML方式の基準本文級数は15pxで、旧CSS・DOM契約・文字数上限は適用しない。色の強調や図の見せ方は内容に合わせて判断する。
 
 # Pineal コンポーネントリファレンス v2
 
 > **配色は正本による**: 既定色・赤系の閉じた列挙・使用条件は
-> 配色の正本 `pineal-slide/references/style-guide.md` の「カラールール」が定義する。ここには値も条件も再掲しない。
+> 配色の正本 `pineal-slide/references/legacy/style-guide.md` の「カラールール」が定義する。ここには値も条件も再掲しない。
 
 
 > **v1 からの変更**: Marp `<section>` → 独立 HTML ファイル、CSS 変数 → 直値、Grid → Flex
@@ -23,7 +23,7 @@
 | `toc` | `<div class="slide" ...>` + `.agenda` |
 
 上は生成時に書く root の形。**契約の条件（class の併記要件、種別ごとの `p.lead` の件数、
-`.lead` 自身の条件、Fail になる状態）は `pineal-validate/skill.md` の Phase 0 が定義する。
+`.lead` 自身の条件、Fail になる状態）は `pineal-validate/references/legacy-phases.md` の Phase 0 が定義する。
 ここには再掲しない。**
 
 ### コンポーネントに使える縦の高さ
@@ -45,7 +45,7 @@
 `.lead` の行数による可用高の分岐は置かない。理由は2つある。
 `.lead` は 12pt・幅624pt のため、Phase 0 の字数上限いっぱいでも HTML 上1行にしかならない
 （上限値は Phase 0 が定義する。ここでは1行として 26pt を計上する）。
-また `scripts/html2pptx.js` は各要素を HTML の bbox 由来の絶対座標で配置するため、
+また `legacy/scripts/html2pptx.js` は各要素を HTML の bbox 由来の絶対座標で配置するため、
 PPTX 側で `.lead` が折り返しても後続コンポーネントの座標は動かない。
 契約内では `.lead` は常に26ptとして扱ってよい。
 
@@ -405,7 +405,7 @@ PPTX 側で `.lead` が折り返しても後続コンポーネントの座標は
 
 **用途**: 章の区切り。ダーク背景で一呼吸置く。
 
-完成形（style 込みの standalone）は `pineal-slide/SKILL.md` の
+完成形（style 込みの standalone）は `pineal-slide/references/legacy/legacy-pptx.md` の
 「セクションディバイダー」が正本。ここには構造だけを示す。
 
 ```html
@@ -428,7 +428,7 @@ PPTX 側で `.lead` が折り返しても後続コンポーネントの座標は
 
 **用途**: 最後のスライド。お問い合わせ・次のアクションを促す。
 
-完成形（style 込みの standalone）は `pineal-slide/SKILL.md` の
+完成形（style 込みの standalone）は `pineal-slide/references/legacy/legacy-pptx.md` の
 「ダークスライド（表紙 / セクション扉 / CTA）」が正本。ここには構造だけを示す。
 
 ```html

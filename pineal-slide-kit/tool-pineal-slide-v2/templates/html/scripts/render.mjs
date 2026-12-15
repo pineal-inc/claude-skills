@@ -5,6 +5,7 @@
  *   node scripts/render.mjs [html ...]
  *
  * 出力: review/shots/<name>-NN.png / review/pdf/<name>.pdf / review/report.json
+ *       目次か章の扉を持つ資料は、本文ページの縮小画像 assets/thumbs/<HTMLファイル名>-NN.jpg も作る
  * 問題を1件でも見つけたら終了コード 1 で落ちる（CI や再生成ループで拾えるように）。
  *
  * HTML を見るだけならこのスクリプトも Node も要らない。ブラウザで開けばよい。
@@ -12,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readHeadings, reviewHeadings, reportHeadings } from './heading-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -58,8 +60,46 @@ const browser = await chromium.launch();
 const report = { generated: new Date().toISOString(), files: [] };
 let failed = 0;
 
+// ビューア由来の装飾（キャンバス右外のページ番号・ツールバー）は検証・撮影の対象外にする
+const HIDE_VIEWER = ':root{--zoom:1 !important}.deck > .slide::after{display:none !important}.deck-bar{display:none !important}';
+
+// 目次と章の扉が読む縮小画像を作る。data-nav を付けた本文ページだけを 960×540 の JPEG にする。
+// 本検証の前に済ませるので、初回でも目次と章の扉に画像が入った状態で検査と撮影ができる。
+// 中身が変わらない画像は書き直さない（git の差分を増やさないため）。
+async function writeThumbs(rel) {
+  const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 0.75 });
+  await page.goto('file://' + path.join(ROOT, rel), { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: HIDE_VIEWER });
+  await page.evaluate(() => document.fonts.ready);
+  const uses = await page.evaluate(() => !!document.querySelector('.deck [data-outline], .deck > .slide.chap'));
+  if (uses) {
+    const dir = path.join(ROOT, path.dirname(rel), 'assets/thumbs');
+    const base = path.basename(rel).replace(/\.html?$/, '');
+    const slides = await page.$$('.deck > .slide');
+    const made = new Set();
+    for (let i = 0; i < slides.length; i++) {
+      if ((await slides[i].getAttribute('data-nav')) === null) continue;
+      const file = `${base}-${String(i + 1).padStart(2, '0')}.jpg`;
+      const buf = await slides[i].screenshot({ type: 'jpeg', quality: 88 });
+      const out = path.join(dir, file);
+      fs.mkdirSync(dir, { recursive: true });
+      if (!fs.existsSync(out) || !fs.readFileSync(out).equals(buf)) fs.writeFileSync(out, buf);
+      made.add(file);
+    }
+    // ページを減らしたり並べ替えたりして使わなくなった画像を消す
+    if (fs.existsSync(dir)) {
+      const own = new RegExp('^' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '-\\d\\d\\.jpg$');
+      for (const f of fs.readdirSync(dir)) {
+        if (own.test(f) && !made.has(f)) fs.unlinkSync(path.join(dir, f));
+      }
+    }
+  }
+  await page.close();
+}
+
 for (const rel of targets) {
   const name = rel.replace(/\//g, '-').replace(/\.html$/, '');
+  await writeThumbs(rel);
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 });
   const consoleErrors = [];
   const pageErrors = [];
@@ -68,10 +108,11 @@ for (const rel of targets) {
   page.on('pageerror', e => pageErrors.push(`${e.name}: ${e.message}`));
   page.on('requestfailed', r => failedRequests.push(`${r.url()} (${r.failure()?.errorText || 'failed'})`));
   await page.goto('file://' + path.join(ROOT, rel), { waitUntil: 'networkidle' });
-  // ビューア由来の装飾（キャンバス右外のページ番号・ツールバー）は検証・撮影の対象外にする
-  await page.addStyleTag({ content: ':root{--zoom:1 !important}.deck > .slide::after{display:none !important}.deck-bar{display:none !important}' });
+  await page.addStyleTag({ content: HIDE_VIEWER });
   await page.evaluate(() => document.fonts.ready);
 
+  const headings = reviewHeadings(await page.evaluate(readHeadings));
+  reportHeadings(rel, headings);
   const checks = await page.evaluate(() => {
     const cls = el => {
       const c = (el.getAttribute && el.getAttribute('class')) || '';
@@ -149,7 +190,7 @@ for (const rel of targets) {
   const slides = await page.$$('.deck > .slide');
   if (slides.length === 0) {
     console.error(`${rel}: .deck > .slide が1枚もありません`);
-    report.files.push({ file: rel, slides: 0, error: 'スライドが0枚', consoleErrors, pageErrors, failedRequests, slidesWithIssues: [] });
+    report.files.push({ file: rel, slides: 0, error: 'スライドが0枚', consoleErrors, pageErrors, failedRequests, slidesWithIssues: [], headings });
     failed++;
     await page.close();
     continue;
@@ -159,6 +200,40 @@ for (const rel of targets) {
   }
 
   await page.emulateMedia({ media: 'print' });
+
+  // 6) PDF に残る影。Chromium の PDF では box-shadow と filter: drop-shadow() が
+  //    ぼかしのない灰色の矩形になり、macOS のプレビューで箱が浮いて見える。
+  //    スクショ（review/shots）には出ないので、印刷時の計算済みスタイルで拾う。
+  //    代わりに border を使う。どうしても影が要る要素は data-shadow="ok" を付ける。
+  const shadowIssues = await page.evaluate(() => {
+    const cls = el => {
+      const c = (el.getAttribute && el.getAttribute('class')) || '';
+      return c ? '.' + c.trim().split(/\s+/)[0] : '';
+    };
+    const label = el => el.tagName.toLowerCase() + cls(el);
+    const res = [];
+    document.querySelectorAll('.deck > .slide').forEach((s, i) => {
+      const found = [];
+      [s, ...s.querySelectorAll('*')].forEach(el => {
+        if (el.closest('[data-shadow]')) return;
+        for (const pseudo of [null, '::before', '::after']) {
+          const cs = getComputedStyle(el, pseudo);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          if (pseudo && (cs.content === 'none' || cs.content === 'normal')) continue;
+          const name = label(el) + (pseudo || '');
+          if (cs.boxShadow && cs.boxShadow !== 'none') found.push(`PDFの影 ${name} box-shadow`);
+          if (/drop-shadow/.test(cs.filter || '')) found.push(`PDFの影 ${name} drop-shadow`);
+        }
+      });
+      if (found.length) res.push({ n: i + 1, issues: found });
+    });
+    return res;
+  });
+  for (const { n, issues } of shadowIssues) {
+    const c = checks.find(x => x.n === n);
+    if (c) c.issues = [...new Set([...c.issues, ...issues])];
+  }
+
   await page.pdf({
     path: path.join(pdfs, `${name}.pdf`),
     width: '1280px', height: '720px', printBackground: true,
@@ -166,12 +241,12 @@ for (const rel of targets) {
   });
 
   const withIssues = checks.filter(c => c.issues.length);
-  report.files.push({ file: rel, slides: slides.length, consoleErrors, pageErrors, failedRequests, slidesWithIssues: withIssues });
+  report.files.push({ file: rel, slides: slides.length, consoleErrors, pageErrors, failedRequests, slidesWithIssues: withIssues, headings });
 
   const bad = withIssues.length + consoleErrors.length + pageErrors.length + failedRequests.length;
   if (bad) failed++;
   console.log(
-    `${rel}: ${slides.length} slides, ${withIssues.length} with issues, ` +
+    `${rel}: ${slides.length} slides, ${withIssues.length} with issues, ${headings.warnings.length} heading warnings, ` +
     `${consoleErrors.length} console errors, ${pageErrors.length} page errors, ${failedRequests.length} failed requests`
   );
   for (const s of withIssues) console.log(`  #${s.n}: ${s.issues.join(' / ')}`);
