@@ -108,7 +108,8 @@
      その数値の級数が**基準本文級数**の2倍以上になるもの
   3. **複数の数値を並べて示すとき**は箇条書きまたは表にする
   - **基準本文級数**は、その資料が従う正本が判定用に定める単一の本文級数を指す。
-    v2 系統は `pineal-slide/references/style-guide.md`「タイポグラフィ」の本文。
+    現 HTML キットは `tool-pineal-slide-v2/templates/html/README.md`「6. トークン」の `--fs-body`。
+    旧 v2 方式は `pineal-slide/references/legacy/style-guide.md`「タイポグラフィ」の本文。
     proposal-html 系統は 2026-09-19 に廃止した。
     テンプレート CSS の継承値でも、密度上限表の最小値でもなく、この値で測る
   - 派生スキルはこの規則を再掲せず、どのコンポーネントがこれに当たるか（legacy 扱いを含む）だけを持つ

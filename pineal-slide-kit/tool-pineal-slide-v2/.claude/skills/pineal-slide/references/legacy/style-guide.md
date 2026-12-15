@@ -1,4 +1,4 @@
-> 適用先: 旧HTML → PPTX方式の参照資料。通常の新規作成は [現HTMLキット](../../../../templates/html/README.md) を使う。現HTML方式の基準本文級数は15pxで、旧CSS・DOM契約・文字数上限は適用しない。色の強調や図の見せ方は内容に合わせて判断する。
+> 適用先: 旧HTML → PPTX方式の参照資料。通常の新規作成は [現HTMLキット](../../../../../templates/html/README.md) を使う。現HTML方式の基準本文級数は15pxで、旧CSS・DOM契約・文字数上限は適用しない。色の強調や図の見せ方は内容に合わせて判断する。
 
 # Pineal Style Guide v2
 
@@ -27,7 +27,7 @@
 ### カラールール（基調は白＋ダーク＋グレー。赤はオプトイン）
 
 > **適用範囲**: 本節は `pineal-slide` / `pineal-validate` と
-> `templates/pineal-v2.css` を使う成果物（PPTX 変換前提のスライド）の配色正本。
+> `legacy/templates/pineal-v2.css` を使う成果物（PPTX 変換前提のスライド）の配色正本。
 > `figure-templates.md` に直値で書かれている色も本節の値である。
 > 見出しの R1〜R4 は `~/.claude/rules/document-tone-rules-headings.md`、本文の R5〜R6 と「表記の共通ルール」は `~/.claude/rules/document-tone-rules.md` が正本。
 - **赤（#D21E2C）の既定はブランド要素のみ**: ヘッダー下の1pt罫線、h1左のアクセントバー（ダーク面含む）。それ以外の赤はすべて意図的なオプトイン
@@ -66,7 +66,7 @@
 | stat-num | 28pt | 900 | Text | **legacy 専用。新規では使わない** |
 
 **基準本文級数は 9pt**（上の表の「本文」）。正本 `~/.claude/rules/document-tone-rules.md`「表記の共通ルール」の
-数字の項が参照する分母はこの値であり、`templates/pineal-v2.css` の `body` の継承値ではない。判定手順は正本が持つ。
+数字の項が参照する分母はこの値であり、`legacy/templates/pineal-v2.css` の `body` の継承値ではない。判定手順は正本が持つ。
 
 ### タイポグラフィルール
 
@@ -75,7 +75,7 @@
 > ここには規範文を再掲しない（再掲すると片側だけ更新されて矛盾するため）。
 
 - 見出し（h1〜h4・表のヘッダー）と本文の文体条件は正本が定義する。ここには再掲しない
-- `.lead` の契約（件数・文数・字数・行数・タグ）は `pineal-validate/skill.md` の Phase 0 が定義する
+- `.lead` の契約（件数・文数・字数・行数・タグ）は `pineal-validate/references/legacy-phases.md` の Phase 0 が定義する
 - 太字の多用禁止。1スライドの太字は見出し + 1-2箇所まで
 - **テキストは意味タグのみに記述**: `<p>`, `<h1>`〜`<h6>`, `<ul>`, `<ol>`
 - `<div>` に直接テキストを入れない（html2pptx がテキストとして認識しない）
@@ -102,7 +102,7 @@
 - **水平方向は左揃えが基本**。`text-align: center` を使ってよいのは、
   幅の狭いセル内のラベル・数値（比較表のヘッダーとセル、図形内のキャプション、数値カード）に限る
 - 表紙・章扉・CTA は**スライド全体としては左揃え**にする。ダーク面で中央に寄せるのは垂直方向だけ
-  （CTA の完成形は `pineal-slide/SKILL.md` の CTA テンプレートが正本）
+  （CTA の完成形は `pineal-slide/references/legacy/legacy-pptx.md` の CTA テンプレートが正本）
 
 ---
 
@@ -178,7 +178,7 @@
 
 クラスは `.slide-dark.title-slide` のように**同一要素に併記**する（子孫ではない）。
 種別ごとの `p.lead` の件数と、契約違反の判定条件は
-`pineal-validate/skill.md` の Phase 0 が定義する。ここには再掲しない。
+`pineal-validate/references/legacy-phases.md` の Phase 0 が定義する。ここには再掲しない。
 
 ---
 
@@ -207,7 +207,7 @@
 - 図があるスライドは**左=図・事実、右=意味合い（So What）の2カラム**とする。
   最下部の帯（GOAL/KEY/POINT 等のメッセージボックス）に結論を置かない。結論は `.lead` に書く
 - **目次は1列**
-- セクションディバイダーにコンテンツを詰めない（完成形は `pineal-slide/SKILL.md` のテンプレート）
+- セクションディバイダーにコンテンツを詰めない（完成形は `pineal-slide/references/legacy/legacy-pptx.md` のテンプレート）
 - タイトルスライドで箇条書きを使わない
 - CSS `display: grid` を使わない（`flex` のみ）
 - `::before` / `::after` 疑似要素を使わない
@@ -218,7 +218,7 @@
 - `transform`（`rotate` / `translate` / `scale` / `skew`）を使わない。図形は回転値が PPTX に渡らず軸並行の矩形になる。回転・角度を持つ図形自体を作らない（`border-radius` の四分円も代用にならない。互換ルール8）
 - クリッピングに依存した図形を作らない。`clip:rect()` / `clip-path` / `overflow:hidden` の
   可否は用途で3区分され、許可セレクタは閉じたリストになっている。
-  条件の正本は `pineal-slide/SKILL.md`「html2pptx 互換ルール（必須）」9（ここに再掲しない）
+  条件の正本は `pineal-slide/references/legacy/legacy-pptx.md`「html2pptx 互換ルール（必須）」9（ここに再掲しない）
 - CSS三角形（border transparent trick）を使わない
 - 丸ボタン+▶ アイコンも使わない（再生ボタンに見える）
 - **矢印はテキストで書く**: `<p style="font-size:14pt;color:#939292;font-weight:900;flex-shrink:0;">→</p>`（使える字体と色は互換ルール11）

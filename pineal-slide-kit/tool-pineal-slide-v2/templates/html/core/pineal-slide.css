@@ -301,6 +301,140 @@ body {
    公式の白ワードマークから字形2パスを座標のまま抜いたものを使う（assets/brand/brand-assets.json 参照）。 */
 .slide.dark .mark { background-image: url("../assets/brand/pineal-mark-white.svg"); }
 
+/* ============================================================== 教科書型 */
+/* 矢羽、目次、章の扉。中身は core/pineal-outline.js が data-chapter と data-nav から組み立てる。
+   書き方は README「4. ページの種類」の「教科書型の部品」にある。 */
+
+/* ---- 矢羽（章の並びと現在位置）。本文ページでは kicker と同じ高さに収まる ---- */
+.cnav { display: flex; align-items: stretch; height: 22px; margin: -8px 0 7px;
+  font-size: 11px; line-height: 1; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.cnav .cv { display: flex; align-items: center; gap: 7px; padding: 0 22px 0 24px; margin-left: -7px;
+  background: var(--line-soft); color: var(--ink-mid);
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 11px 50%); }
+.cnav .cv:first-child { margin-left: 0; padding-left: 14px;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); }
+.cnav .cv > b { font-family: var(--font-en); font-weight: 700; }
+.cnav .cv.on { background: var(--ink); color: #fff; }
+.cnav .pgs { display: flex; align-items: center; gap: 2px; margin-left: 6px; padding-left: 10px;
+  border-left: 1px solid rgba(255,255,255,.4); font-weight: 500; letter-spacing: 0; }
+.cnav .pgs i { font-style: normal; color: rgba(255,255,255,.62); padding: 0 8px; height: 16px;
+  display: flex; align-items: center; border-radius: 999px; }
+.cnav .pgs i.on { background: #fff; color: var(--ink); font-weight: 700; }
+/* 分割ページは見出しの幅が330pxしかない。現在の章と現在のページだけを出す */
+.slide.split .cnav .cv:not(.on), .slide.split .cnav .pgs i:not(.on) { display: none; }
+.slide.split .cnav .cv.on { margin-left: 0; }
+/* 表紙に置く大きさ */
+.cnav.md { height: 30px; margin: 26px 0 0; font-size: 13px; }
+.cnav.md .cv { padding: 0 28px 0 32px; margin-left: -9px; gap: 9px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.cnav.md .cv:first-child { margin-left: 0; padding-left: 18px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+/* 章の扉に置く大きさ */
+.cnav.lg { height: 38px; margin: 0; font-size: 16px; position: absolute; left: 76px; top: 86px; }
+.cnav.lg .cv { padding: 0 38px 0 44px; margin-left: -11px; gap: 11px;
+  background: rgba(255,255,255,.1); color: rgba(255,255,255,.55);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.cnav.lg .cv:first-child { margin-left: 0; padding-left: 26px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.cnav.lg .cv.on { background: #fff; color: var(--ink); }
+/* 章が6つと7つのときの矢羽。5つ以下の見た目は変えない。
+   本文ページは右上のマークの手前で止まるように詰める */
+.slide-head > .cnav.n6 .cv { padding: 0 18px 0 21px; }
+.slide-head > .cnav.n6 .cv:first-child { padding-left: 14px; }
+.slide-head > .cnav.n6 .pgs i { padding: 0 6px; }
+.slide-head > .cnav.n7 { font-size: 10px; }
+.slide-head > .cnav.n7 .cv { padding: 0 14px 0 18px; margin-left: -6px; gap: 5px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.slide-head > .cnav.n7 .cv:first-child { margin-left: 0; padding-left: 11px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.slide-head > .cnav.n7 .pgs { margin-left: 4px; padding-left: 7px; gap: 1px; }
+.slide-head > .cnav.n7 .pgs i { padding: 0 5px; height: 15px; }
+/* 表紙は2段に折り返す。1段のままだと右の黒い図形に重なる。6つは3と3、7つは4と3に分ける */
+.cnav.md.n6, .cnav.md.n7 { height: auto; flex-wrap: wrap; margin-top: 20px; }
+.cnav.md.n6::before, .cnav.md.n7::before { content: ""; width: 100%; height: 0; order: 1; }
+.cnav.md.n6 .cv, .cnav.md.n7 .cv { height: 30px; margin: 6px -9px 0 0; }
+.cnav.md.n6 .cv:nth-child(n+4), .cnav.md.n7 .cv:nth-child(n+5) { order: 2; }
+/* 章の扉は1段のまま字と余白を詰める */
+.cnav.lg.n6 { font-size: 15px; }
+.cnav.lg.n6 .cv { padding: 0 32px 0 38px; }
+.cnav.lg.n6 .cv:first-child { padding-left: 24px; }
+.cnav.lg.n7 { font-size: 14px; height: 34px; top: 88px; }
+.cnav.lg.n7 .cv { padding: 0 26px 0 32px; margin-left: -10px; gap: 9px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+.cnav.lg.n7 .cv:first-child { margin-left: 0; padding-left: 20px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+
+/* ---- 目次（章の行に、本文ページの縮小画像を並べる） ---- */
+.slide.agenda.toc .agenda-panel .jp { position: absolute; left: 61px; top: 372px;
+  font-size: 14px; font-weight: 600; letter-spacing: .2em; color: rgba(255,255,255,.7); }
+.toc-rows { position: absolute; left: 432px; right: var(--pad-x); top: 30px; bottom: 60px;
+  display: flex; flex-direction: column; justify-content: center; }
+.toc-row { display: grid; grid-template-columns: 136px 1fr; column-gap: 18px; align-items: start;
+  padding: 21px 0 20px; border-bottom: 1px solid var(--line); }
+.toc-row:last-child { border-bottom: 0; }
+.toc-ch { height: 85px; background: var(--ink); color: #fff; padding: 0 26px 0 16px;
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.toc-ch .no { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: rgba(255,255,255,.62); line-height: 1; }
+.toc-ch .nm { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.toc-pages { display: flex; gap: 12px; }
+.tp { width: 150px; display: grid; grid-template-columns: auto 1fr; column-gap: 7px; row-gap: 7px; align-items: baseline; }
+.tp img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; display: block;
+  border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; background: var(--paper-soft); }
+.tp .n { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--red); line-height: 1.3; }
+.tp .t { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.3; white-space: nowrap; }
+/* 章が5つのときは行を詰める */
+.toc-rows.n5 .toc-row { padding: 13px 0 12px; }
+.toc-rows.n5 .toc-ch { height: 68px; }
+.toc-rows.n5 .tp { width: 120px; }
+/* 1章が5ページと6ページのときは縮小画像を狭める。行の幅は636px */
+.toc-rows.m5 .toc-pages { gap: 11px; }
+.toc-rows.m5 .tp { width: 118px; }
+.toc-rows.m6 .toc-pages { gap: 8px; }
+.toc-rows.m6 .tp { width: 99px; }
+/* 章が6つと7つのときは行をさらに詰める。章名は15pxにして6文字を1行に収める */
+.toc-rows.n6 .toc-row { padding: 10px 0 9px; }
+.toc-rows.n6 .toc-ch { height: 60px; gap: 5px; }
+.toc-rows.n6 .toc-ch .nm { font-size: 15px; }
+.toc-rows.n6 .tp { width: 104px; row-gap: 5px; }
+.toc-rows.n6.m6 .tp { width: 99px; }
+.toc-rows.n7 .toc-row { padding: 6px 0 5px; }
+.toc-rows.n7 .toc-ch { height: 54px; gap: 4px; }
+.toc-rows.n7 .toc-ch .no { font-size: 10px; }
+.toc-rows.n7 .toc-ch .nm { font-size: 15px; }
+.toc-rows.n7 .tp { width: 96px; column-gap: 5px; row-gap: 4px; }
+.toc-rows.n7 .tp .n, .toc-rows.n7 .tp .t { font-size: 11px; }
+/* 狭めた縮小画像では、名前が隣へ重ならないように折り返す */
+.toc-rows.m5 .tp .t, .toc-rows.m6 .tp .t, .toc-rows.n6 .tp .t, .toc-rows.n7 .tp .t { white-space: normal; }
+/* 章を立てない資料の目次。本文ページを4列に並べる */
+.toc-grid { position: absolute; left: 432px; right: var(--pad-x); top: 50%; transform: translateY(-50%);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 14px; }
+.toc-grid .tp { width: auto; }
+
+/* ---- 章の扉（章名、矢羽、その章の本文ページの縮小画像） ---- */
+.slide.section.chap .chap-head { position: absolute; left: 76px; top: 158px; }
+.slide.section.chap .sec-title { font-size: 48px; }
+.chap-pages { position: absolute; left: 76px; top: 300px; display: flex; gap: 34px; }
+.chap-pages .cp { width: 352px; }
+.chap-pages .cp img { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,.28); box-sizing: border-box; background: #fff; }
+.chap-pages .cap { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+.chap-pages .cap .n { font-family: var(--font-en); font-size: 15px; font-weight: 700; color: var(--red); flex: none; }
+.chap-pages .cap .t { font-size: 15px; font-weight: 600; color: #fff; line-height: 1.4; }
+.chap-pages.n4 { gap: 24px; }
+.chap-pages.n4 .cp { width: 263px; }
+.chap-pages.n4 .cap .t { font-size: 14px; }
+.chap-pages.n2 .cp, .chap-pages.n1 .cp { width: 470px; }
+/* 1章が5ページと6ページのときも1段に並べる。全体の幅は4ページのときと同じ1124px */
+.chap-pages.n5 { gap: 21px; }
+.chap-pages.n5 .cp { width: 208px; }
+.chap-pages.n5 .cap { margin-top: 10px; gap: 8px; }
+.chap-pages.n5 .cap .n, .chap-pages.n5 .cap .t { font-size: 13px; }
+.chap-pages.n6 { gap: 16px; }
+.chap-pages.n6 .cp { width: 174px; }
+.chap-pages.n6 .cap { margin-top: 9px; gap: 7px; }
+.chap-pages.n6 .cap .n, .chap-pages.n6 .cap .t { font-size: 12px; }
+
 /* ============================================================== inline */
 
 b, strong { font-weight: 700; }
