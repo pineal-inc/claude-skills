@@ -38,6 +38,8 @@ cp -r claude-skills/skills/gemini-rewrite ~/.claude/skills/
 - 同梱物
   - skill `pineal-slide`
     - 構成、HTML 化、図や画面の切り出し、イラスト生成、PPTX 化の手順
+  - skill `claim-table`
+    - 書く前に主張表を作り、書いた後に文脈のない読者役で読ませて確かめる手順
   - HTML のテンプレートと部品のギャラリー
   - PPTX のテンプレートと、結合・描画確認のスクリプト
   - 見出し・本文・命名の文章ルール

@@ -36,22 +36,27 @@ npm --prefix tool-pineal-slide-v2/templates/html ci --no-audit --no-fund --logle
 npm --prefix tool-pineal-slide-v2/templates/html exec -- playwright install chromium
 ok "Playwright"
 
-echo "4/5 Claude Code のスキル（~/.claude/skills/pineal-slide）"
-SK="$KIT/tool-pineal-slide-v2/.claude/skills/pineal-slide"
-LINK="$HOME/.claude/skills/pineal-slide"
+echo "4/5 Claude Code のスキル（~/.claude/skills の pineal-slide と claim-table）"
 mkdir -p "$HOME/.claude/skills"
-if [ -L "$LINK" ]; then
-  case "$(readlink "$LINK")" in
-    */tool-pineal-slide-v2/.claude/skills/pineal-slide) ln -sfn "$SK" "$LINK" ;;
-    *) echo "  $LINK は別の場所へのリンクです（$(readlink "$LINK")）。退避してから再実行してください。"; exit 1 ;;
-  esac
-elif [ -e "$LINK" ]; then
-  echo "  $LINK が既にあります（リンクではありません）。中身を確かめて退避してから再実行してください。"
-  exit 1
-else
-  ln -s "$SK" "$LINK"
-fi
-ok "$LINK → $SK"
+link_skill() {
+  local name="$1"
+  local SK="$KIT/tool-pineal-slide-v2/.claude/skills/$name"
+  local LINK="$HOME/.claude/skills/$name"
+  if [ -L "$LINK" ]; then
+    case "$(readlink "$LINK")" in
+      */tool-pineal-slide-v2/.claude/skills/"$name") ln -sfn "$SK" "$LINK" ;;
+      *) echo "  $LINK は別の場所へのリンクです（$(readlink "$LINK")）。退避してから再実行してください。"; exit 1 ;;
+    esac
+  elif [ -e "$LINK" ]; then
+    echo "  $LINK が既にあります（リンクではありません）。中身を確かめて退避してから再実行してください。"
+    exit 1
+  else
+    ln -s "$SK" "$LINK"
+  fi
+  ok "$LINK → $SK"
+}
+link_skill pineal-slide
+link_skill claim-table
 
 echo "5/5 動作確認"
 .venv/bin/python3 - <<'EOF'

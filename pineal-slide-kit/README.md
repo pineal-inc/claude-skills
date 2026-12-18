@@ -58,7 +58,8 @@ setup.sh がすること
 
 - Python の仮想環境 `.venv/` を作り、python-pptx などを入れる
 - HTML の検証に使う Playwright と Chromium を入れる
-- Claude Code のスキル `pineal-slide` を `~/.claude/skills/pineal-slide` にリンクする
+- Claude Code のスキル `pineal-slide` と `claim-table` を `~/.claude/skills/` にリンクする
+  - `claim-table` は、書く前に主張表を作り、書いた後に読者テストをするスキルです。`pineal-slide` が新規構成のときに使います
   - 同じ名前のものが既にあれば、何もせず止まります
 - テンプレと部品が読めること、HTML が描画できることを確かめる
 
@@ -94,7 +95,7 @@ setup.sh がすること
 | 場所 | 中身 |
 |---|---|
 | `work/` | 作業場所。案件ごとにフォルダを作る |
-| `tool-pineal-slide-v2/` | スキル `pineal-slide`、HTML のテンプレート、PPTX の部品（`pptxlib.py`） |
+| `tool-pineal-slide-v2/` | スキル `pineal-slide` と `claim-table`、HTML のテンプレート、PPTX の部品（`pptxlib.py`） |
 | `pineal-slide-v3/` | PPTX のテンプレと、結合・描画確認のスクリプト |
 | `rules/` | 文章のルール |
 | `.venv/` | Python の仮想環境（setup.sh が作る） |
@@ -106,7 +107,7 @@ setup.sh がすること
 | PowerPoint がエラー -9074 を返し続ける | 開いている資料をすべて閉じ、PowerPoint を終了して起動し直す |
 | 描画確認が -1712（タイムアウト）で止まる | 許可のダイアログが出ていないかを確かめ、出ていなければ PowerPoint を先に起動しておいてから再実行する |
 | 描画確認の出力に「エンジン: powerpoint」が出ない | PowerPoint が /Applications にあるか、許可のダイアログを閉じてしまっていないかを確かめる |
-| `/pineal-slide` が出てこない | `ls -l ~/.claude/skills/pineal-slide` でリンク先を確かめ、ずれていれば `bash setup.sh` |
+| `/pineal-slide` や `/claim-table` が出てこない | `ls -l ~/.claude/skills/pineal-slide ~/.claude/skills/claim-table` でリンク先を確かめ、ずれていれば `bash setup.sh` |
 | HTML の文字が想定と違う字形になる | Noto Sans JP が入っているかを確かめる |
 
 ## ライセンス

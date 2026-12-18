@@ -7,6 +7,8 @@
 
 - 作る・直す
   - スキル `pineal-slide`（実体は `tool-pineal-slide-v2/.claude/skills/pineal-slide/SKILL.md`）
+- 構成を決める・読者テスト
+  - スキル `claim-table`（実体は `tool-pineal-slide-v2/.claude/skills/claim-table/SKILL.md`）
 - PPTX にする
   - 同スキルの `references/pptx-v3.md`
   - v3 のテンプレ・スクリプト・参照はキット直下の `pineal-slide-v3/`
