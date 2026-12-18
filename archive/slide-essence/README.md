@@ -1,5 +1,7 @@
 # スライド作りのエッセンス（pineal-slide）
 
+> 2026-12-18 にアーカイブしました。更新は止めています。手順とルールの正本は [pineal-slide-kit](../../pineal-slide-kit/) です。
+
 株式会社ピネアルがスライドを作るときの手順とルールの要点です。
 自社のフォーマットやスキルを持つチームが、このページを Claude などの AI に読ませ、取り込む部分を選ぶことを想定しています。
 
@@ -15,7 +17,7 @@
   - 食い違うときは、どちらを採るかを利用者に聞く
   - 利用者の型に対して厳しすぎるルールは、緩めるか外してよい
 - 実体
-  - 手順とルールの正本は [pineal-slide-kit](../pineal-slide-kit/) にある
+  - 手順とルールの正本は [pineal-slide-kit](../../pineal-slide-kit/) にある
   - 詳しく知りたい項目は、各節に書いたファイルを読む
 - 差し替えるもの
   - ピネアルのロゴ、配色、PPTX テンプレートは、利用者の会社のものに差し替える
@@ -25,10 +27,10 @@
 
 | 段階 | やること | 正本 |
 |---|---|---|
-| ① 構成を決める | 主張表と語彙表を作り、依頼者の確認を取る | [claim-table/SKILL.md](../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/claim-table/SKILL.md) |
-| ② 作る | HTML を正本にして組み、素材を入れる | [pineal-slide/SKILL.md](../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/SKILL.md) |
-| ③ 検査する | 読者テスト、機械の検査、目視の順に見る | 同上と [キットの README「8. 検証」](../pineal-slide-kit/tool-pineal-slide-v2/templates/html/README.md) |
-| ④ 出す | HTML、PDF、依頼があるときだけ PPTX | [pptx-v3.md](../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/references/pptx-v3.md) |
+| ① 構成を決める | 主張表と語彙表を作り、依頼者の確認を取る | [claim-table/SKILL.md](../../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/claim-table/SKILL.md) |
+| ② 作る | HTML を正本にして組み、素材を入れる | [pineal-slide/SKILL.md](../../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/SKILL.md) |
+| ③ 検査する | 読者テスト、機械の検査、目視の順に見る | 同上と [キットの README「8. 検証」](../../pineal-slide-kit/tool-pineal-slide-v2/templates/html/README.md) |
+| ④ 出す | HTML、PDF、依頼があるときだけ PPTX | [pptx-v3.md](../../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/references/pptx-v3.md) |
 
 フォーマットを問わず使えるのは ① と ③ の手順、文章のルール、素材の探し方です。
 ② の HTML キットと ④ の PPTX テンプレートはピネアルの見た目に結びついているので、利用者の型に置き換えます。
@@ -100,7 +102,7 @@
 
 ### ロゴの探し方
 
-上から順に探します。詳しくは [visual-assets.md](../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/references/visual-assets.md) の「ロゴ」にあります。
+上から順に探します。詳しくは [visual-assets.md](../../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/pineal-slide/references/visual-assets.md) の「ロゴ」にあります。
 
 1. 公式のブランド素材
 2. Wikimedia Commons
@@ -125,7 +127,7 @@
 
 ### 文言の仕上げ
 
-[gemini-rewrite](../skills/gemini-rewrite/) は、Claude が内容を固めた文を Gemini に自然な日本語へ書き直させ、Claude が意味のずれを照合します。
+[gemini-rewrite](../../skills/gemini-rewrite/) は、Claude が内容を固めた文を Gemini に自然な日本語へ書き直させ、Claude が意味のずれを照合します。
 判断や事実の追加は Gemini に任せません。
 
 ## ③ 検査する
@@ -144,7 +146,7 @@
 - 「残ったこと」を主張表の主張と突き合わせ、ずれたページを直す
 - 指摘は1件ずつ採否し、全部は直さない
 
-指示文の全文は [claim-table/SKILL.md](../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/claim-table/SKILL.md) の「subagent への指示」にあります。
+指示文の全文は [claim-table/SKILL.md](../../pineal-slide-kit/tool-pineal-slide-v2/.claude/skills/claim-table/SKILL.md) の「subagent への指示」にあります。
 
 ### 3-2 機械の検査
 
@@ -168,7 +170,7 @@ HTML 以外の形式（Markdown、PPTX、DOCX）の見出しは `scripts/check-h
 
 ## 文章のルール
 
-正本はキットの [rules/document-tone-rules.md](../pineal-slide-kit/rules/document-tone-rules.md)（本文と表記）と [rules/document-tone-rules-headings.md](../pineal-slide-kit/rules/document-tone-rules-headings.md)（見出しと命名）です。要点を載せます。
+正本はキットの [rules/document-tone-rules.md](../../pineal-slide-kit/rules/document-tone-rules.md)（本文と表記）と [rules/document-tone-rules-headings.md](../../pineal-slide-kit/rules/document-tone-rules-headings.md)（見出しと命名）です。要点を載せます。
 
 ### 見出し
 
@@ -237,6 +239,6 @@ HTML 以外の形式（Markdown、PPTX、DOCX）の見出しは `scripts/check-h
 ## ライセンス
 
 - スクリプト、HTML、CSS、文書
-  - リポジトリ直下の [LICENSE](../LICENSE)（MIT）に従います
+  - リポジトリ直下の [LICENSE](../../LICENSE)（MIT）に従います
 - ピネアルのロゴ、ブランド素材、PPTX テンプレート
   - MIT の対象外です。株式会社ピネアルの資料、またはピネアルと共同で作る資料にだけ使えます
